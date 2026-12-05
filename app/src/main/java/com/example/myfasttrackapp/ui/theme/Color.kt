@@ -11,3 +11,4 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 val Violet = Color(0XFF7BaFA2)
+val MYBlue = Color(0x18325EFF)
