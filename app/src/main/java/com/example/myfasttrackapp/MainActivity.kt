@@ -55,6 +55,7 @@ import com.example.myfasttrackapp.ui.theme.MYBlue
 import com.example.myfasttrackapp.ui.theme.MyFastTrackAppTheme
 import com.example.myfasttrackapp.uiscreens.DaysScreen
 import com.example.myfasttrackapp.uiscreens.HomeScreen
+import com.example.myfasttrackapp.uiscreens.LoginScreen
 import com.example.myfasttrackapp.uiscreens.ProfileScreen
 import com.example.myfasttrackapp.uiscreens.ReportsScreen
 import com.example.myfasttrackapp.uiscreens.Screens
@@ -192,79 +193,7 @@ fun MyBottomBarPreview(){
     }
 }
 
-@Composable
-fun LoginScreen(onLoginSuccess: () -> Unit){
-    var username by remember {mutableStateOf("")}
-    var password by remember {mutableStateOf("")}
-    val context = LocalContext.current.applicationContext
 
-    Column(modifier = Modifier.fillMaxSize()
-        .padding(horizontal = 26.dp, vertical = 80.dp),
-        verticalArrangement = Arrangement.Bottom,
-        horizontalAlignment = Alignment.CenterHorizontally)
-        {
-            OutlinedTextField(value = username, onValueChange = {username = it},
-            label = { Text(text = "Username") },
-            shape = RoundedCornerShape(20.dp),
-            colors = TextFieldDefaults.colors(
-                focusedLeadingIconColor = Color.Blue,
-                unfocusedLeadingIconColor = Color.Blue,
-                focusedLabelColor = Color.Blue,
-                unfocusedLabelColor = Color.Blue,
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
-                focusedIndicatorColor = Color.Blue,
-                unfocusedIndicatorColor = Color.Blue,
-                unfocusedPlaceholderColor = Color.Blue
-            ), leadingIcon = {
-                Icon(Icons.Default.Person, contentDescription = "Username", tint = Color.Blue)
-            },
-            modifier = Modifier.fillMaxWidth()
-                .padding(bottom = 8.dp)
-            )
-            OutlinedTextField(value = password, onValueChange = {password = it},
-                label = { Text(text = "Password") },
-                shape = RoundedCornerShape(20.dp),
-                colors = TextFieldDefaults.colors(
-                    focusedLeadingIconColor = Color.Blue,
-                    unfocusedLeadingIconColor = Color.Blue,
-                    focusedLabelColor = Color.Blue,
-                    unfocusedLabelColor = Color.Blue,
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
-                    focusedIndicatorColor = Color.Blue,
-                    unfocusedIndicatorColor = Color.Blue,
-                    unfocusedPlaceholderColor = Color.Blue
-                ), leadingIcon = {
-                    Icon(Icons.Default.Lock, contentDescription = "Password", tint = Color.Blue)
-                },
-                modifier = Modifier.fillMaxWidth()
-                    .padding(bottom = 8.dp),
-            visualTransformation = PasswordVisualTransformation()
-        )
-
-            Button(onClick = {
-                if (authenticate(username, password)) {
-                    onLoginSuccess()
-                    Toast.makeText(context, "Login Success", Toast.LENGTH_SHORT).show()
-                } else {
-                    Toast.makeText(context, "Login Failed", Toast.LENGTH_SHORT).show()
-                }
-            },
-                colors = ButtonDefaults.buttonColors(MYBlue),
-                contentPadding = PaddingValues(start = 60.dp, end = 60.dp, top = 8.dp, bottom = 8.dp),
-                modifier = Modifier.padding(top = 18.dp)
-            ) {
-                Text(text = "Login", fontSize = 22.sp)
-            }
-    }
-}
-
-private fun authenticate(username: String, password: String): Boolean{
-    val validUsername = "test_user"
-    val validPassword = "test_password"
-    return username == validUsername && password == validPassword
-}
 
 @Composable
 fun NavGraph(navController: NavHostController){
