@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
+import com.example.myfasttrackapp.MyBottomAppBar
 
 @Composable
 fun DaysScreen() {
@@ -21,4 +22,5 @@ fun DaysScreen() {
             Text(text = "Days", fontSize = 30.sp, color = Color.Blue)
         }
     }
+    MyBottomAppBar()
 }

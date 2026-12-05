@@ -59,5 +59,6 @@ dependencies {
     implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0")
 
     implementation("androidx.navigation:navigation-compose:2.10.2")
+    //implementation("libs.androidx.lifecycle.viewmodel.compose")
 
 }
