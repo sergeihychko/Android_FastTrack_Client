@@ -13,7 +13,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.sp
-import com.example.myfasttrackapp.MyBottomAppBar
 import com.example.myfasttrackapp.R
 
 
@@ -29,5 +28,5 @@ fun HomeScreen() {
             Text(text = "Home", fontSize = 30.sp, color = Color.Blue)
         }
     }
-    MyBottomAppBar()
+    //MyBottomAppBar()
 }

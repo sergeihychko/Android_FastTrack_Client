@@ -29,8 +29,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.myfasttrackapp.AppSession
-import com.example.myfasttrackapp.AppSession.onLoginSuccess
 import com.example.myfasttrackapp.ui.theme.MYBlue
 
 @Composable
@@ -86,9 +84,10 @@ fun LoginScreen(onLoginSuccess: ()->Unit){
 
         Button(onClick = {
             if (authenticate(username, password)) {
+                onLoginSuccess()
                 Toast.makeText(context, "Login Success", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(context, "Login Failed", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Invalid Login; Failed", Toast.LENGTH_SHORT).show()
             }
         },
             colors = ButtonDefaults.buttonColors(MYBlue),

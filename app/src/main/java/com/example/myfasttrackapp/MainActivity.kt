@@ -52,16 +52,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyFastTrackAppTheme {
-                Box(modifier = Modifier.fillMaxSize()
+                Box(modifier = Modifier
                     .fillMaxSize()
                     .paint(
-                        painterResource(id = R.drawable.ft_login),
+                        painterResource(id = R.drawable.ft_background),
                         contentScale = ContentScale.FillBounds
                     )
                 ){
                     val navController = rememberNavController()
                     NavGraph(navController)
-                    //MyBottomAppBar()
+
 
                 }
             }
@@ -69,119 +69,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
-@Composable
-fun MyBottomAppBar() {
-    val navigationController = rememberNavController()
-    val context = LocalContext.current.applicationContext
-    val selected = remember {
-        mutableStateOf(Icons.Default.Home)
-    }
-
-    Scaffold(
-        bottomBar = {
-            BottomAppBar(
-                containerColor = MYBlue
-            ) {
-                IconButton(
-                    onClick = {
-                        selected.value = Icons.Default.Home
-                        navigationController.navigate(Screens.Home.screen) {
-                            popUpTo(0)
-                        }
-                    },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(
-                        Icons.Default.Home, contentDescription = null, modifier = Modifier.size(26.dp),
-                        tint = if (selected.value == Icons.Default.Home) Color.White else Color.DarkGray
-                    )
-                }
-
-                IconButton(
-                    onClick = {
-                        selected.value = Icons.Default.Search
-                        navigationController.navigate(Screens.Days.screen) {
-                            popUpTo(0)
-                        }
-                    },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(
-                        Icons.Default.Search, contentDescription = null, modifier = Modifier.size(26.dp),
-                        tint = if (selected.value == Icons.Default.Search) Color.White else Color.DarkGray
-                    )
-                }
-
-                IconButton(
-                    onClick = {
-                        selected.value = Icons.Default.Report
-                        navigationController.navigate(Screens.Reports.screen) {
-                            popUpTo(0)
-                        }
-                    },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(
-                        Icons.Default.Report, contentDescription = null, modifier = Modifier.size(26.dp),
-                        tint = if (selected.value == Icons.Default.Report) Color.White else Color.DarkGray
-                    )
-                }
-
-                IconButton(
-                    onClick = {
-                        selected.value = Icons.Default.Person
-                        navigationController.navigate(Screens.Profile.screen) {
-                            popUpTo(0)
-                        }
-                    },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(
-                        Icons.Default.Person, contentDescription = null, modifier = Modifier.size(26.dp),
-                        tint = if (selected.value == Icons.Default.Person) Color.White else Color.DarkGray
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    FloatingActionButton(onClick = {
-                        Toast.makeText(context, "Open Bottom Sheet", Toast.LENGTH_SHORT).show()
-                    }) {
-                        Icon(Icons.Default.Add, contentDescription = null, tint = MYBlue)
-                    }
-                }
-            }
-        }
-    ) { paddingValues ->
-        NavHost(
-            navController = navigationController,
-            startDestination = Screens.Home.screen,
-            modifier = Modifier.padding(paddingValues)
-        ) {
-            composable(Screens.Home.screen) { HomeScreen() }
-            composable(Screens.Days.screen) { DaysScreen() }
-            composable(Screens.Reports.screen) { ReportsScreen() }
-            composable(Screens.Profile.screen) { ProfileScreen() }
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun MyBottomBarPreview(){
-    MyFastTrackAppTheme {
-        MyBottomAppBar()
-    }
-}
 
 @Composable
 fun NavGraph(navController: NavHostController){
-    NavHost(navController = navController, startDestination = "Login"  ) {
+    NavHost(navController = navController, startDestination = "login"  ) {
         composable("login"){
             LoginScreen(onLoginSuccess = {
                 navController.navigate("home"){
@@ -189,9 +80,17 @@ fun NavGraph(navController: NavHostController){
                 }
             })
         }
-        composable("home") { HomeScreen() }
-        composable("days") { DaysScreen() }
-        composable("reports") { ReportsScreen() }
-        composable("profile") { ProfileScreen() }
+        composable("home") {
+            HomeScreen()
+        }
+        composable("days") {
+            DaysScreen()
+        }
+        composable("reports") {
+            ReportsScreen()
+        }
+        composable("profile") {
+            ProfileScreen()
+        }
     }
 }

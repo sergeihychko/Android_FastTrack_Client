@@ -56,9 +56,7 @@ dependencies {
 
     implementation("androidx.compose.material:material-icons-extended")
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
-    implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0")
 
     implementation("androidx.navigation:navigation-compose:2.10.2")
-    //implementation("libs.androidx.lifecycle.viewmodel.compose")
 
 }
